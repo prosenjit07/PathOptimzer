@@ -1,5 +1,13 @@
 // Apple-style spring animation utilities for framer-motion
 
+// Reduced motion: simple fade instead of transform
+export const reducedMotion = {
+  initial: { opacity: 0 },
+  animate: { opacity: 1 },
+  exit: { opacity: 0 },
+  transition: { duration: 0.15 },
+};
+
 export const spring = {
   // Critically damped — smooth, no overshoot (default for UI)
   default: { type: "spring" as const, damping: 25, stiffness: 300 },
