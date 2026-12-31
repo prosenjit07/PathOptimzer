@@ -40,12 +40,52 @@
     min-height: 100%;
     margin: 0;
     padding: 0;
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   body {
     min-height: 100%;
     margin: 0;
     padding: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+    letter-spacing: 0;
+  }
+
+  /* Apple-style typography scale */
+  h1, .text-4xl, .text-5xl, .text-6xl {
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+  }
+  h2, .text-3xl {
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  h3, .text-2xl {
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* Reduced transparency */
+  @media (prefers-reduced-transparency: reduce) {
+    .liquid-glass, .glass {
+      background: white !important;
+      backdrop-filter: none !important;
+    }
+    .dark .liquid-glass, .dark .glass {
+      background: hsl(222.2 84% 4.9%) !important;
+    }
   }
 
   .dark {
